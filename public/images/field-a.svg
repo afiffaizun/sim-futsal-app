@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Lapangan futsal A">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3d2e"/>
+      <stop offset="1" stop-color="#0f6b4a"/>
+    </linearGradient>
+    <radialGradient id="light" cx="50%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#7ef0b0" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#7ef0b0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <rect width="800" height="500" fill="url(#light)"/>
+  <g stroke="#eafff4" stroke-opacity=".55" fill="none" stroke-width="3">
+    <rect x="60" y="50" width="680" height="400" rx="6"/>
+    <line x1="400" y1="50" x2="400" y2="450"/>
+    <circle cx="400" cy="250" r="70"/>
+    <circle cx="400" cy="250" r="4" fill="#eafff4"/>
+    <rect x="60" y="150" width="90" height="200"/>
+    <rect x="650" y="150" width="90" height="200"/>
+    <rect x="60" y="195" width="34" height="110"/>
+    <rect x="706" y="195" width="34" height="110"/>
+  </g>
+  <text x="60" y="470" fill="#bff5d8" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="4">LAPANGAN A</text>
+</svg>

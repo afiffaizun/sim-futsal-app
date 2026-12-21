@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    container_name: simfutsal-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: simfutsal
+      DB_USERNAME: simfutsal
+      DB_PASSWORD: simfutsal
+      APP_URL: https://dev.civet-opaleye.ts.net
+      PHP_CLI_SERVER_WORKERS: "4"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    container_name: simfutsal-mysql
+    environment:
+      MYSQL_DATABASE: simfutsal
+      MYSQL_USER: simfutsal
+      MYSQL_PASSWORD: simfutsal
+      MYSQL_ROOT_PASSWORD: root
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  mysql_data:

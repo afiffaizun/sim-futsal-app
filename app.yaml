@@ -1,0 +1,36 @@
+kind: wasmer.io/App.v0
+owner: mafif
+name: telagafutsal
+package: .
+capabilities:
+  database:
+    engine: mysql
+  instaboot:
+    requests:
+      - path: /
+locality:
+  regions:
+    - fr-roub1
+scaling:
+  mode: single_concurrency
+volumes:
+  - name: uploads
+    mount: /app/storage/app/public
+env:
+  APP_NAME: "Telaga Futsal 1"
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: https://telagafutsal.wasmer.app
+  APP_LOCALE: id
+  APP_FALLBACK_LOCALE: id
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: error
+  DB_CONNECTION: mysql
+  SESSION_DRIVER: cookie
+  SESSION_ENCRYPT: "false"
+  SESSION_LIFETIME: "120"
+  CACHE_STORE: database
+  QUEUE_CONNECTION: sync
+  BROADCAST_CONNECTION: log
+  FILESYSTEM_DISK: public
+  MAIL_MAILER: log
