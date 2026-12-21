@@ -109,3 +109,64 @@ Jika ingin mengakses aplikasi dari perangkat lain atau internet menggunakan Tail
    ```bash
    docker compose up -d
    ```
+
+---
+
+## Opsi 4: Menjalankan di Windows
+
+### Cara A: Menggunakan Docker Desktop (Paling Praktis)
+1. **Install [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/)** (pastikan WSL 2 aktif saat instalasi) dan buka aplikasinya hingga status **Engine running**.
+2. **Buka PowerShell atau Command Prompt (CMD)**, lalu clone repository:
+   ```powershell
+   git clone https://github.com/afiffaizun/sim-futsal-app.git
+   cd sim-futsal-app
+   ```
+3. **Jalankan container:**
+   ```powershell
+   docker compose up -d --build
+   ```
+4. **Jalankan migrasi & seeder database (jika database masih kosong):**
+   ```powershell
+   docker compose exec app php artisan migrate --seed
+   ```
+5. **Buka browser** dan akses `http://localhost:8000`.
+
+---
+
+### Cara B: Menggunakan Laragon / XAMPP (Tanpa Docker)
+1. **Install [Laragon](https://laragon.org/download/)** atau **[XAMPP](https://www.apachefriends.org/)** (pastikan PHP >= 8.2 dan MySQL tersedia) serta **[Composer](https://getcomposer.org/download/)**.
+2. **Start Apache & MySQL** dari panel Laragon/XAMPP.
+3. **Buat database baru** di phpMyAdmin / HeidiSQL dengan nama `simfutsal`.
+4. **Buka Terminal / PowerShell**, clone repository:
+   ```powershell
+   git clone https://github.com/afiffaizun/sim-futsal-app.git
+   cd sim-futsal-app
+   ```
+5. **Install dependency PHP (jika folder `vendor` belum ada):**
+   ```powershell
+   composer install
+   ```
+6. **Konfigurasi `.env`:**
+   ```powershell
+   copy .env.example .env
+   php artisan key:generate
+   ```
+   Buka file `.env` dan sesuaikan pengaturan database:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=simfutsal
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+7. **Jalankan migrasi, seeder, dan storage link:**
+   ```powershell
+   php artisan migrate --seed
+   php artisan storage:link
+   ```
+8. **Jalankan server Laravel:**
+   ```powershell
+   php artisan serve --port=8000
+   ```
+9. **Buka browser** dan akses `http://localhost:8000`.
